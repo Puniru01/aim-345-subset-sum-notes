@@ -1,0 +1,31 @@
+{
+  "title": "Subset sums with linear support and a reduction to cyclic groups",
+  "author": "Puniru",
+  "version": "1.0",
+  "date": "2026-12-22",
+  "origin": "AIM 345, stage XIV",
+  "archived_project_sha256": "36d211da9beef6e624f1a92131a903005667d4027ed3d56f5d4eda318c18d58a",
+  "theorem_map": {
+    "Theorem 1, equation (1)": "CR-O5",
+    "Theorem 1, equation (2)": "CR-O5a",
+    "Lemma 2": "CR-O5 (finite types)",
+    "Section 4, first two intervals": "CR-O5b",
+    "Theorem 3": "CR-O7"
+  },
+  "internal_sources_sha256": {
+    "CheckReal/Count.tex": "3e13200762a13bd9ef7b05ecbfc56d858e0cffdd5a666225901eacdf7bb23d5c",
+    "CheckCount/Checked_or_Partial_Checked.tex": "c04f40f8a63f418a15c05c05a0ef953a11119724b553d7fda6d41956518ee836",
+    "CheckCount/Decisions.tsv": "872ce611585f5a9e71344dcaee789408a4b337899e36cf1651c4021f1fdada59"
+  },
+  "published_files_sha256": {
+    "README.md": "02b4b7a07064330195d5eaf15489f973a3711b7eb5ae09c9a9d63829c2865140",
+    "CITATION.cff": "cb5395cb5d4eec301dd0fb5e3973e3db18329db4b631b5896d51a3a96e7c2337",
+    "CHANGELOG.md": "5a33354b9563d42100e237dd14bded296360760249898949f4e31f323f2600c2",
+    ".gitignore": "f6122aeec12a42d3830b623077c45ef6bfdf7ee5ab8316f066a6577483165bc2",
+    ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6",
+    "paper.tex": "4e162ad1ddb34da650df08f513bc3b3aa596b17f9c9e7795a83e7ac48fd6fb15",
+    "paper.pdf": "d0a21b8b106fcc895698c0a0a13fb51f7029cc7cea711cb086e89f976a82b7a2",
+    "INDEX.md": "f81a0db2a6f6b4f12966341f37e779b6a73bcceb2d3bf6255df598708332d462",
+    "verification/README.md": "497f31999e3279aadf01c45410fdbe305e0dd09033d09e6bbcb2cfe11b0b5efb"
+  }
+}

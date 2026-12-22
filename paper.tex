@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=30mm,top=29mm,bottom=30mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,59,99}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Subset sums with linear support and a reduction to cyclic groups}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\title{Subset sums with linear support\\and a reduction to cyclic groups}
+\author{Puniru}
+\date{22 December 2026 \quad\textperiodcentered\quad Version 1.0}
+
+\begin{document}
+\maketitle
+\newcommand{\T}{\mathbb T}
+\newcommand{\pp}{c_*}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\step}[1]{\par\medskip\noindent\textit{#1.}\enspace}
+\allowdisplaybreaks
+\begin{abstract}
+Choose a random subset of a labelled list of $n$ nonzero real numbers.
+Suppose the number of distinct sums divided by $n$ tends to a finite
+constant $C$. We determine the largest limiting value of $\sqrt n$
+times the peak probability by a finite maximum over lists of length
+at most $\lceil C\rceil-1$. We also give the envelope for the product
+of support size and squared peak under a density cap. Taking all caps
+reduces the conjectured bound of one for this product on the line to
+a uniform boundedness question over finite cyclic groups.
+\end{abstract}
+
+\section{The support--concentration problem}
+Let $X_1,\ldots,X_n$ be independent fair bits. For a real list $w$
+let $N$ be the number of possible values of $\sum_i w_iX_i$ and
+$\rho$ the largest point probability. Problem 345 in the AIM
+collection~\cite{aim} asks whether every finite list satisfies
+\begin{equation}\tag{G1}\label{g1}
+ N\rho^2\le 1.
+\end{equation}
+For $n$ unit weights, $N=n+1$ and $\rho\sim\sqrt{2/(\pi n)}$.
+How much can the peak increase relative to $1/\sqrt N$ if the support
+is allowed to grow at a different linear rate?
+
+Jain, Sah and Sawhney~\cite[Question 1.1 and Theorem 1.2]{jss}
+study the tradeoff between support and concentration and prove a
+square-root bound on the exponential scale. In entropy notation
+\eqref{g1} reads $H_0\le 2H_\infty$. Li~\cite[Conjecture 1.1 and
+Theorem 1.5]{li} gives a comparison with a factor depending on
+the number of nonzero weights and the min-entropy. The distinction
+between sets and lists matters here. For a set of $n$ distinct
+positive reals the minimum support is already quadratic in $n$,
+a regime studied by Carpenter, Defant and Kravitz~\cite{cdk}.
+
+For linear support a positive fraction of the weights must coincide.
+After rescaling, most of the list lies on an integer lattice. The
+remaining entries affect the peak in two ways. Their residues decide
+which sums can coincide, and shifts of order $n$ separate the centres
+of the corresponding distributions. We record both effects in
+$\R\times(\R/\Z)$. Theorem~\ref{th:fixed} optimizes over these
+finite models. Theorem~\ref{th:cyc} explains the uniform estimate
+still needed for~\eqref{g1}.
+
+\section{Fixed density and truncation}\label{sec:fixed}
+
+We sample each position independently with probability $1/2$, even when weights coincide. Complementing any bit changes the corresponding sign up to a translation of the sum. Deleting zeros preserves its law. For real lists we take positive entries after these operations and count only the~$n$ nonzero entries. Write~$N$ for the number of sums and~$\rho$ for the largest atom. The~$n+1$ partial sums are distinct. All limits below have~$n\to\infty$.
+
+For a finite labelled list~$F$ in~$\R\times\T$ with~$\T=\R/\Z$, write~$K$ for the number of sums,~$R$ for the number of second coordinates of the sums and~$\Lambda$ for the largest joint atom. The empty list has all three parameters equal to one. Write~$\pp=\sqrt{2/\pi}$ and~$b_j=2^{-j}\binom{j}{\lfloor j/2\rfloor}$. Let~$H(u)=1$ for~$0\le u\le1$ and
+\begin{equation*}
+ H(u)=(2j+1)u-j(j+1) \qquad (j\le u\le j+1,\ j\in\Z,\ j\ge1)\,.
+\end{equation*}
+For a positive integer variable~$D$ of mean~$u\ge1$, taking expectations of~$(D-j)(D-j-1)\ge0$ gives~$\E D^2\ge H(u)$ with equality precisely on the adjacent integers spanning~$u$ (a point mass at integral~$u$). Thus~$H$ is continuous, nondecreasing and at least~$\max(1,u)$.
+
+\begin{theorem}[Exact density and a density cap]\label{th:fixed}
+For finite real~$C\ge1$, let~$\mathcal F_C$ consist of the models~$F$ with~$R\le C$ and~$|F|\le\lceil C\rceil-1$. Then
+\begin{align}
+ A(C)&:=\sup_{N/n\to C}\limsup \sqrt n\,\rho
+   =\pp\max_{F\in\mathcal F_C}\frac{\Lambda}{\sqrt{H(C/K)}}\,,\label{eq:peak}\\
+ B(C)&:=\sup_{\limsup N/n\le C}\limsup N\rho^2
+   =\pp^2\max_{F\in\mathcal F_C}\min(C,K)\Lambda^2\,.\label{eq:cap}
+\end{align}
+Both suprema over sequences are attained by limits. At exact density $C$ we have $\sup_{N/n\to C}\limsup N\rho^2=C A(C)^2$. In both finite maxima one may drop the length restriction.
+\end{theorem}
+
+\step{Making the search finite}
+In any abelian group the support after adding a bit of weight~$a$ to a support~$S$ is~$S\cup(S+a)$. The peak cannot increase, because the new mass at each point is the average of two old masses. A step preserving cardinality fixes the support and may be skipped without changing any later support. Read any model in order, skip these steps and stop when the support first has size at least~$C$, or at the end if this never happens. The retained positions have length at most~$\lceil C\rceil-1$, including length zero at~$C=1$. The projection can only shrink. If we stop early then both the old and the new denominators in~\eqref{eq:peak} are one and both cutoffs in~\eqref{eq:cap} are~$C$. Otherwise the full support is unchanged. This proves the two truncation assertions.
+
+We call a bit vector a word and the joint sum it represents a site. For each allowed length~$s$, every pair of words has a difference vector~$d\in\{-1,0,1\}^s$. For the label coordinates~$x_i\in\R$,~$0\le y_i<1$, specify the sign of~$d\cdot x$ and the integer or open unit interval containing~$d\cdot y$ in~$[-s,s]$. These finite choices determine both partitions of the words into equal sums. Feasibility requires only rational linear constraints. Substitute equalities, then project away each variable by comparing every lower and upper bound, strictly when either endpoint is excluded. Retain constraints independent of that variable. Reversing the eliminations allows a rational point in each nonempty interval with rational endpoints, including a singleton or a ray. Thus all feasible patterns have rational realizations. Counting words gives~$K,R,\Lambda$ exactly. For rational~$C$ the comparison after removing~$\pp$ and squaring is rational. For arbitrary real~$C$ the formula is a finite maximum at a given parameter, with the usual exact comparisons of that parameter.
+
+\section{An upper bound at fixed density}\label{sec:upper}
+
+\step{A frequent label without an inverse theorem}
+Order the distinct positive real values increasingly and let~$m_j$ be their multiplicities,~$m=\max_j m_j$. Insert the labels in this order. If the old total is~$T$ and the new label has rank~$j$, the new sums~$T+a-r$ with~$r=0$ or any of the~$j-1$ smaller values are distinct and exceed~$T$. In the ordered list the rank at position~$i$ is at least~$i/m$. Therefore
+\begin{equation}\label{eq:rank}
+ N-1\ge \sum_j j m_j\ge \frac{n(n+1)}{2m}\,.
+\end{equation}
+When~$N/n\to C$, some value occurs~$m\ge\eta n$ times for a fixed~$\eta>0$. Divide by this value to obtain~$m$ units. This step needs only the support hypothesis.
+
+We also use a direct antichain estimate. For~$t$ positive labels all strictly greater than the length of an interval, the subsets with sums there form an antichain. A uniformly random maximal chain through the Boolean lattice meets the family at most once and visits a prescribed~$k$-set with probability~$\binom tk^{-1}$. Summation bounds the interval probability by~$b_t$. In particular~$\rho\le b_n$.
+
+\begin{lemma}[Finite types]\label{lem:local}
+Take a fixed finite set of positive integers of gcd one, each appearing with a positive limiting multiplicity divided by~$n$. Let the resulting bit sum have mass function~$p$, actual mean~$u_n$, and limiting square sum of the labels divided by~$n$ equal to~$v$. Then
+\begin{equation}\label{eq:local}
+ \sup_{z\in\Z}\left|\sqrt n\,p(z)-\frac{\pp}{\sqrt v}
+           \exp\!\left(-\frac{2(z-u_n)^2}{vn}\right)\right|\longrightarrow0\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The centered characteristic function is the product of~$\cos(at/2)$ over the labels. In~$[-\pi,\pi]$ joint absolute value one requires~$at\in2\pi\Z$ for every type, hence~$t=0$. Away from a fixed neighborhood of zero the product decays exponentially in~$n$ by compactness and the positive proportions. On a small neighborhood it is bounded by~$\exp(-c n t^2)$ for some~$c>0$, and at~$t=w/\sqrt n$ its limit is~$\exp(-v w^2/8)$ by Taylor expansion. The rescaled kernels, extended by zero, converge in~$L^1(\R)$ by these two estimates. Inversion against~$\exp(-iw(z-u_n)/\sqrt n)$ costs at most this~$L^1$ error divided by~$2\pi$, uniformly in~$z$. The Gaussian integral gives~\eqref{eq:local}.
+\end{proof}
+
+\step{Removing only boundedly many labels}
+Pass to a subsequence realizing the limsup in~\eqref{eq:peak} for a given sequence. The unit case of Lemma~\ref{lem:local} yields~$\sqrt n\,b_n\to\pp$, so the limsup is finite. We may take~$\sqrt n\,\rho\ge\delta>0$, since a zero limit needs no proof. The~$m$ units give~$m+1$ sites in each occupied residue modulo one. There are at most~$J$ such residues, for some fixed integer~$J$. A label of order greater than~$J$ modulo one, including infinite order, strictly increases projected support upon insertion, since an invariant nonempty set would contain an orbit of that order. At most~$J-1$ such labels occur. The others lie in~$s\Z$, where~$s=1/J!$.
+
+Let~$Z$ be the sum on the nonunit positions. For sufficiently large fixed~$A$, uniformly for~$\eta n\le m\le n$, the unit mass at distance greater than~$A\sqrt n$ from~$m/2$ is at most~$\delta/(2\sqrt n)$ by Lemma~\ref{lem:local} with parameter~$m$. Its global maximum is~$O(n^{-1/2})$. Averaging at a maximizing target shows that some interval of radius~$l=A\sqrt n$ carries a fixed positive probability for~$Z$. Conditioning on the entries at most~$2l$, the antichain estimate on the larger entries bounds their count by a constant. Deleting those larger entries cannot decrease the supremum of the interval probabilities.
+
+If the remaining nonunit entries have square sum~$V>0$, their sum~$Z_0$ satisfies
+\begin{equation*}
+ \sup_x\Prob(|Z_0-x|\le l)\ \ll\ l/\sqrt V\,.
+\end{equation*}
+Indeed~$l\int_{-1/l}^{1/l}(1-l|t|)e^{itz}\,dt=(\sin(z/(2l))/(z/(2l)))^2$ is nonnegative and bounded below by a positive constant for~$|z|\le l$, with value one at zero. Take expectations at~$z=Z_0-x$. The modulus of the characteristic function is at most~$\exp(-Vt^2/8)$ there, since~$|at/2|\le1$ and~$\log\cos u\le-u^2/2$ on that interval. This proves the estimate and~$V=O(n)$. The empty remaining list causes no problem. Restore the units and remove the large entries and the exceptional orders as a union. The list~$B$ left in~$s\Z$ has~$n-O(1)$ entries and square sum~$O(n)$.
+
+\step{The integer body}
+Extract simultaneous limits~$t_i$ of the counts of~$is$ in~$B$ divided by~$n$, for each positive integer~$i$. The square bound gives a uniform~$O(M^{-2})$ tail for counts above~$M$ and~$O(M^{-1})$ for their first moment. Thus~$\sum_i t_i=1$ and~$\sum_i i^2t_i<\infty$ by bounded partial sums. Let~$g$ be the gcd of indices with~$t_i>0$ and rescale the entire list by dividing by~$sg$. The integer sublist~$P$ of the rescaled~$B$ has~$n-o(n)$ positions. The omitted part~$J_0$ has total weight~$o(n)$ by Cauchy--Schwarz. With
+\begin{equation*}
+ \mu=\sum_i (i/g)t_i,\qquad v=\sum_i(i/g)^2 t_i\ge H(\mu)
+\end{equation*}
+we have~$\sum_{a\in P}a=\mu n+o(n)$ and~$\sum_{a\in P}a^2=O(n)$. Keep only the positive-frequency types through~$M$, taking~$M$ large enough that their scaled gcd is one. Such a cutoff exists because the partial gcds stabilize. Lemma~\ref{lem:local} and contraction bound~$\limsup\sqrt n\,\rho(P)$ by~$\pp/\sqrt{v_M}$ with the corresponding partial sum~$v_M$. Letting~$M\to\infty$ gives
+\begin{equation}\label{eq:body}
+ \limsup\sqrt n\,\rho(P)\le\pp/\sqrt v\,.
+\end{equation}
+No convergence of the empirical second moments of the whole body is needed.
+
+\step{Separating the exceptional words}
+On a further subsequence the remaining~$b=O(1)$ exceptions outside~$P\cup J_0$ have fixed count and vector~$u_n\in\R^b$ of rescaled weights. For each~$d\in\{-1,0,1\}^b$ extract an extended real limit of~$d\cdot u_n/n$. Let~$V_0$ be the span of the differences with zero limit. Every vector in~$V_0$ has scalar product~$o(n)$ with~$u_n$, so none of the other differences is in~$V_0$. Choose~$x\in V_0^\perp$ avoiding their finitely many proper hyperplanes, or~$x=0$ if there are none. Then
+\begin{equation*}
+ d\cdot x=0\ \Longleftrightarrow\ d\cdot u_n=o(n),\qquad
+ d\cdot x\ne0\ \Longrightarrow\ |d\cdot u_n|\ge \kappa n
+\end{equation*}
+eventually for a common~$\kappa>0$ in the second case. The assertion includes~$b=0$.
+
+Use the model with entries~$(x_i,u_{n,i}\bmod1)$ for the exceptions and~$(0,a\bmod1)$ for~$a\in J_0$. Its joint support size is at most~$2^b g$. Each projected residue gives at least~$|P|+1$ full sites, so~$R\le C$ eventually by integrality. Extract constant~$K,R$ and denote the model peak by~$\Lambda_n$. The shifts of the words at one site differ by integers of size~$o(n)$ uniformly, by the finite difference condition and the weight of~$J_0$. Adding~$P$ to such a site gives at most~$\mu n+o(n)$ sums. Hence~$C\le K\mu$.
+
+Only one residue can hit a fixed target. Shifts at distinct sites in that residue differ by at least~$\kappa n/2$ eventually. Thus at most one site can require any body value within~$\kappa n/5$ of its mean. All other contributions together are~$O(n^{-1})$ by Chebyshev and the~$O(n)$ body variance, with the word probabilities summing to at most one. We obtain
+\begin{equation*}
+ \rho\le\Lambda_n\rho(P)+O(n^{-1}),\qquad
+ \limsup\sqrt n\,\rho\le\limsup\frac{\pp\Lambda_n}{\sqrt{H(C/K)}}\,.
+\end{equation*}
+Here we used~\eqref{eq:body} and~$v\ge H(\mu)\ge H(C/K)$. Truncating each finite model gives the upper bound in~\eqref{eq:peak}, with all residue equalities taken exactly.
+
+\section{Realization, the cap and the first intervals}\label{sec:lower}
+
+\step{A complete body at minimal cost}
+Fix any model with~$R\le C$. Change signs of both coordinates together to ensure~$x_i\ge0$, choose~$y_i\in[0,1)$ and delete zero pairs. These operations preserve~$K,R,\Lambda$. Let~$s$ now denote the remaining model length. Set~$\mu=\max(1,C/K)$ and~$v=H(\mu)$. Construct~$n-s$ positive integer labels whose support is the whole interval of integers from zero to their total~$W=\mu n+o(n)$, and whose mass satisfies~\eqref{eq:local} with~$u_n=W/2$ and this~$v$. A complete integer interval stays complete when a new label is at most one plus the old total, by taking its union with the shifted interval.
+
+If~$\mu=1$ use units. For~$j<\mu<j+1$ use~$j$ initial units and then the two types~$j,j+1$ in limiting proportions~$j+1-\mu,\mu-j$. These types have gcd one and positive frequencies, so Lemma~\ref{lem:local} applies after averaging over the bounded initial shifts. The shifts change the centered scaled argument by~$O(n^{-1/2})$.
+
+For integral~$\mu=j>1$ take~$r=\lfloor\sqrt n\rfloor$ units and~$h=n-s-r$ copies of~$j$. Completeness holds for large~$n$. Write~$U$ for the unit sum. Each nonconstant character of~$\Z/j\Z$ has expectation of modulus less than one on one fair unit, so Fourier inversion on the finite cyclic group gives~$\Prob(U\equiv z\bmod j)=1/j+o(1)$ uniformly. Also~$(U-r/2)/\sqrt n\to0$ in probability by its variance. Conditioning on~$U$ and applying the unit estimate on the divided lattice gives, uniformly in~$z$,
+\begin{equation*}
+ \sqrt n\,p(z)=\pp\sqrt{n/h}\,\E\!\left[
+  \mathbf1_{U\equiv z\bmod j}\exp\!\left(-\frac{2(z-W/2-(U-r/2))^2}{j^2h}\right)
+ \right]+o(1)\,.
+\end{equation*}
+The centered unit fluctuation can be removed at cost~$o(1)$ by bounded uniform continuity, even with the indicator present. Replacing~$h/n$ by one in the Gaussian is uniform by truncating its tails. The residue probability now supplies the factor~$1/j$, giving~\eqref{eq:local} with~$v=j^2$.
+
+\step{Tuning the density while separating the peaks}
+Within each projected class sort the distinct first coordinates of model sums. Let~$\Delta$ range with multiplicity over consecutive gaps in these lists. In each class place intervals of length~$\mu$ at the first coordinates multiplied by~$\lambda\ge0$. The sum of the class union lengths is
+\begin{equation*}
+ f(\lambda)=R\mu+\sum_{\Delta}\min(\mu,\lambda\Delta)\,.
+\end{equation*}
+Each new left endpoint adds the smaller of its gap and the interval length. The continuous function~$f$ starts at~$R\mu$ and equals~$K\mu$ for all sufficiently large~$\lambda$. These endpoints bracket~$C$, also when there are no gaps. Choose~$\lambda$ with~$f(\lambda)=C$. Use~$\lambda_n=\lambda$ when~$\lambda>0$ and~$\lambda_n=n^{-1/4}$ otherwise. Then~$\lambda_n\to\lambda$ and~$\sqrt n\,\lambda_n\to\infty$.
+
+Append the~$s$ labels~$\lfloor n\lambda_n x_i\rfloor+y_i$ to the body. They are positive for large~$n$, since~$x_i=0$ requires~$y_i>0$. Words with one model site have the same residue and shifts within~$O(1)$ of~$n\lambda_n$ times the site's first coordinate. After adding the body, each word supplies a complete translated integer interval. In each residue the number of points of the union differs from the length of the continuous union by at most a constant depending on the number of words. Dividing by~$n$, all endpoints converge to those used for~$f(\lambda)$. The union length changes by at most the sum of the endpoint errors. Distinct residues never meet, so~$N/n\to C$.
+
+Take a site of mass~$\Lambda$ and a target in its residue nearest its nominal shift plus~$W/2$. Every word at the site gives the asymptotic body peak by~\eqref{eq:local}. Conversely, in any one residue the centers of distinct sites are separated by at least a fixed positive multiple of~$n\lambda_n$ when there are two or more sites. At most one can contribute within one third of the minimum separation. All others contribute~$o(n^{-1/2})$ in total by~\eqref{eq:local}, since~$n\lambda_n/\sqrt n\to\infty$. Thus the actual peak satisfies~$\sqrt n\,\rho\to\pp\Lambda/\sqrt{H(C/K)}$. This proves attainability for each fixed model, including the empty one.
+
+\step{Passing to a cap}
+At fixed density the score is the product~$(N/n)(\sqrt n\,\rho)^2$, giving the stated exact upper envelope. On a sequence for~\eqref{eq:cap}, pass first to its upper limiting score and then to~$N/n\to C'\in[1,C]$. The bound~\eqref{eq:peak} gives~$C'\Lambda^2/H(C'/K)\le\min(C,K)\Lambda^2$ for each contributing model, which is also admissible at~$C$. Conversely choose the density~$C'=\min(C,K)\ge R$ for each model admitted at~$C$. The realization just given works at~$C'$ for arbitrary finite length and has~$\mu=1$. This proves~\eqref{eq:cap} and Theorem~\ref{th:fixed}.
+
+\step{The first two intervals}
+Every model with~$K>1$ has a nonzero label, so conditioning on all other bits gives~$\Lambda\le1/2$. The empty model contributes~$\pp/\sqrt{H(C)}$, at least~$\pp/2$ for~$1\le C\le2$ and at most~$\pp/2$ afterwards. Two identical labels~$(1,0)$ give~$(K,R,\Lambda)=(3,1,1/2)$. Therefore~$A(C)=\pp/\sqrt{3C-2}$ on~$[1,2]$ and~$A(C)=\pp/2$ on~$[2,3]$. At~$C=2$ the two-label model exceeds the truncated length, but the length-unrestricted realization applies, and a single label~$(1,0)$ already suffices in the finite maximum.
+\section{A cyclic reformulation}
+\begin{theorem}\label{th:cyc}
+For a finite list in a finite cyclic group let $K$ and $\Lambda$
+denote its support size and peak probability. Put $Q=\sup K\Lambda^2$
+over all such groups and lists, including the empty list, with no restriction on either order or
+length. Then, in the extended reals,
+\[
+ \sup_{1\le C<\infty} B(C)=\frac{2}{\pi}Q.
+\]
+The assertions \eqref{g1} for all real lists, $Q<\infty$ and
+$Q\le\pi/2$ are equivalent.
+\end{theorem}
+\begin{proof}
+Each cyclic model embeds in the second coordinate alone. Conversely use the rational realization of Section~\ref{sec:fixed}, clear first-coordinate denominators, and choose~$d$ clearing the second ones. Take~$L=1+kd$ larger than the sum of absolute values of the new first coordinates. Reduction modulo~$L$ preserves every first-coordinate coincidence and creates none. The second coordinates embed in~$\Z/d\Z$. The product with~$\Z/L\Z$ is cyclic since~$(1,1)$ has order~$Ld$. Every model score is thus a cyclic score. Taking the supremum over all finite~$C\ge1$ in~\eqref{eq:cap} now gives
+\begin{equation*}
+ \sup_{1\le C<\infty} B(C)=\frac2\pi Q\,.
+\end{equation*}
+Indeed~$\min(C,K)\le K$ always, and one can choose~$C\ge K\ge R$ for each fixed model. No interchange with a varying model inside a fixed-density limit is used.
+
+If \eqref{g1} holds for all finite real lists then the left side is at most one, hence~$Q\le\pi/2$. Conversely, a real score~$P>1$ requires at least two sites. Place independent copies on the line recursively, each time scaling the new copy by a positive factor making its least support gap exceed the previous span. Each resulting sum identifies the tuple of sites uniquely, so support sizes and peak masses multiply. Every~$P^j$ is a model score by using zero second coordinates, forcing~$Q=\infty$. Thus \eqref{g1},~$Q<\infty$ and~$Q\le\pi/2$ are equivalent.
+\end{proof}
+
+\appendix
+\section{What remains open}
+The constant in Theorem~\ref{th:cyc} must be uniform in the group
+order and the list length. We do not obtain such a bound. A result
+for one fixed cap $C$ would leave open the behaviour as $C$ grows.
+Even the exact formula at density $C$ is an asymptotic statement.
+
+For lists with at least one nonzero entry we also consider the
+stronger target
+\begin{equation}\tag{G2}
+ N\rho^2\le 3/4,
+\end{equation}
+with equality conjectured precisely when deleting the zeros leaves
+two weights of equal absolute value. Two unit weights give probabilities
+$1/4,1/2,1/4$ and attain this value. An all-zero list gives
+$N=\rho=1$, so the exclusion is necessary. Neither the unrestricted
+inequality \eqref{g1} nor this stronger target is settled here.
+
+\section*{Research disclosure}
+This work arose from a study of subset sums motivated by problem 345
+in the AIM collection. AI systems assisted with mathematical derivations,
+internal checks, literature searches and exposition. This preprint has
+not undergone external peer review or formal verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{aim}
+M.~Colbrook et al., AIM problem collection,
+\href{https://github.com/MColbrook/AIM/blob/main/problems/345-subset-sum-support-concentration.md}{Problem 345, \emph{The sharp support--concentration bound for subset sums}}.
+\bibitem{cdk}
+R.~Carpenter, C.~Defant and N.~Kravitz,
+\emph{Sets with few subset sums},
+\href{https://arxiv.org/abs/2605.05498}{arXiv:2605.05498} (2026).
+\bibitem{jss}
+V.~Jain, A.~Sah and M.~Sawhney,
+\emph{Anticoncentration versus the number of subset sums},
+\href{https://arxiv.org/abs/2101.07726}{arXiv:2101.07726} (2021).
+\bibitem{li}
+J.~Li, \emph{Multiplicative comparisons of R\'enyi entropies for weighted Bernoulli sums},
+\href{https://arxiv.org/abs/2609.01529}{arXiv:2609.01529} (2026).
+\end{thebibliography}
+\end{document}

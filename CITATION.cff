@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the version of this research preprint that you consulted."
+title: "Subset sums with linear support and a reduction to cyclic groups"
+authors:
+  - name: "Puniru"
+version: "1.0"
+date-released: 2026-12-22
+url: "https://github.com/Puniru01/aim-345-subset-sum-notes"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "Puniru"
+  title: "Subset sums with linear support and a reduction to cyclic groups"
+  year: 2026
+  url: "https://github.com/Puniru01/aim-345-subset-sum-notes/blob/v1.0/paper.pdf"
+  notes: "Research preprint, version 1.0."
