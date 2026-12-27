@@ -1,8 +1,8 @@
 # AIM #345 研究索引 · Research index
 
-这里汇总六个仓库中的七篇预印稿。第一篇直接研究子集和原题，其他论文处理研究过程中出现的问题。最后两篇共用一个仓库，建议先读显式区间，再读距离谱。
+这里汇总八个仓库中的九篇预印稿。第一篇直接研究子集和原题，其他论文处理研究过程中出现的问题。两篇 Delsarte 论文共用一个仓库，建议先读显式区间，再读距离谱。
 
-These seven preprints span six repositories. Only the first addresses the subset-sum conjecture directly. The last two share a repository. The distance spectrum paper uses the interval result in the preceding paper.
+These nine preprints span eight repositories. Only the first addresses the subset-sum conjecture directly. The two Delsarte papers share a repository. The distance spectrum paper uses the interval result in the preceding paper.
 
 | 主题 | 公开版本 | Main result |
 |---|---|---|
@@ -13,5 +13,12 @@ These seven preprints span six repositories. Only the first addresses the subset
 | 弱稳定格的高斯质量 | [v1.0](https://github.com/Puniru01/stable-lattice-gaussian-mass/tree/v1.0) | Sharp comparison through rank 75 with exact computational certificates |
 | Delsarte 线性规划与 XXZ | [v1.0 · 论文一](https://github.com/Puniru01/delsarte-rates-and-spectra/tree/v1.0/papers/rates) | An explicit affine rate interval for every integer q ≥ 5 |
 | Delsarte 距离谱 | [v1.0 · 论文二](https://github.com/Puniru01/delsarte-rates-and-spectra/tree/v1.0/papers/spectrum) | Uniform finite-length bounds and simultaneous attainment to logarithmic error of order n<sup>1/3</sup> |
+
+## 由弱 Hilbert 基问题衍生的研究 · Further work on Hilbert bases
+
+| 主题 | 公开版本 | Main result |
+|---|---|---|
+| 五维弱 Hilbert 基猜想 | [v1.0](https://github.com/Puniru01/weak-hilbert-basis-higher-dimensions/tree/v1.0) | An arbitrary-row bound in dimension five and a nine-row classification of nonintegral equality under strict positivity |
+| 两条独立等式的行列式界 | [v1.0](https://github.com/Puniru01/hilbert-bases-few-equations/tree/v1.0) | A sharp bound for real tests in rank two, implying the weak conjecture for m − d ≤ 2 in every dimension |
 
 [返回研究笔记 · Back to the notes](README.md)
